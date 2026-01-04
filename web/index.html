@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبة الليرة السورية الجديدة | Syrian Zone</title>
+
+  <meta name="description" content="تحويل الليرة السورية من القديمة إلى الجديدة - تطبيق ويب احترافي" />
+  <meta name="theme-color" content="#054239" />
+  
+  <!-- Professional PWA enhancements -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="حاسبة الليرة">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  
+  <!-- iOS touch icons -->
+  <link rel="apple-touch-icon" href="https://syrian.zone/syid/materials/logo.ai.svg">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://syrian.zone/syid/materials/logo.ai.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://syrian.zone/syid/materials/logo.ai.svg">
+
+  <!-- Enhanced loading experience -->
+  <style>
+    .app-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #054239 0%, #002623 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 9999;
+      transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      gap: 1.5rem;
+    }
+    
+    .app-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .loading-logo {
+      width: 80px;
+      height: 80px;
+      filter: brightness(0) invert(1);
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      border-top-color: #ffffff;
+      animation: spin 1s linear infinite;
+    }
+    
+    .loading-text {
+      color: white;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+
+  <!-- Azure Application Insights -->
+  <script type="text/javascript">
+    !function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var n=""+e;return 1===n.length&&(n="0"+n),n}return e.getUTCFullYear()+"-"+t(e.getUTCMonth()+1)+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,i=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((t="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",n=i,i=p,(o=(r=v(c,"Exception")).data.baseData).exceptions=[{typeName:"SDKLoadFailed",message:t.replace(".",""),hasFullStack:!1,stack:t+"\nSnippet failed to load ["+n+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data.baseData;return r.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',r.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}
+    (window[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()
+    }(window,document,{
+    src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js",
+    cfg: {
+        connectionString: "InstrumentationKey=b4e5a7c3-a4d2-4ea0-b237-a53252392bb9;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/;ApplicationId=e95b150c-4729-4b35-a848-0000a8c1a4db"
+    }});
+  </script>
+</head>
+
+<script src="cordova.js"></script>
+
+<body>
+
+<!-- Enhanced loading screen -->
+<div id="app-loading" class="app-loading">
+  <img src="https://syrian.zone/syid/materials/logo.ai.svg" alt="Syrian Zone Logo" class="loading-logo">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">جاري تحميل التطبيق...</div>
+</div>
+
+<header class="main-header">
+  <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+    <span class="icon-moon">🌙</span>
+    <span class="icon-sun hidden">☀️</span>
+  </button>
+  <div class="header-title-row">
+    <img src="https://syrian.zone/syid/materials/logo.ai.svg" alt="Syrian Zone Logo" class="header-logo">
+    <h1>الليرة السورية الجديدة</h1>
+  </div>
+  <p class="subtitle">حاسبة العملة الجديدة الاحترافية</p>
+</header>
+
+<main class="container">
+
+  <!-- INPUT -->
+  <section class="card input-card">
+    <label for="oldAmount">أدخل المبلغ القديم</label>
+
+    <div class="input-wrapper">
+      <input
+        id="oldAmount"
+        type="text"
+        inputmode="numeric"
+        placeholder="مثال : 123,456"
+        autocomplete="off"
+      />
+      <span class="currency">ل.س</span>
+    </div>
+
+    <div class="input-underline"></div>
+    <div id="error-msg" class="error-message hidden">يرجى إدخال أرقام فقط</div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-grid">
+    <div class="result-card new-amount-card">
+      <span class="label">المبلغ الآن</span>
+      <span id="displayNew" class="value">0</span>
+    </div>
+
+    <div class="result-card usd-amount-card">
+      <span id="foreignLabel" class="label">تقريباً بالدولار</span>
+      <span id="displayForeign" class="value">0 $</span>
+    </div>
+  </section>
+
+  <!-- CUSTOM RATE INPUT -->
+  <section class="card rate-card" style="margin-top: 1rem; padding: 0.5rem 1rem; margin-bottom: 1rem;">
+    
+    <!-- Currency Selector -->
+    <div class="currency-selector">
+      <label class="currency-option">
+        <input type="radio" name="currency" value="USD" checked>
+        <span class="chip">دولار \ USD</span>
+      </label>
+      <label class="currency-option">
+        <input type="radio" name="currency" value="EUR">
+        <span class="chip">يورو \ EUR</span>
+      </label>
+      <label class="currency-option">
+        <input type="radio" name="currency" value="TRY">
+        <span class="chip">تركي \ TRY</span>
+      </label>
+    </div>
+
+    <label id="rateLabel" for="exchangeRateInput" style="display:block; margin-bottom: 0.5rem; color: var(--text-gray); font-size: 0.9rem; text-align: center; font-weight: 600;">سعر صرف الدولار <span style="color: #ef4444;">(يرجى تعديله حسب السوق)</span></label>
+    <div class="input-wrapper">
+      <input 
+        id="exchangeRateInput" 
+        class="rate-input"
+        type="text" 
+        value="11800" 
+        inputmode="numeric"
+      />
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment-section" class="payment-section hidden">
+    <div class="section-header">
+      <h2>طريقة الدفع</h2>
+      <p>اضغط على العملة لاختيارها</p>
+    </div>
+
+    <div id="banknotes-container" class="banknotes-grid"></div>
+
+    <div id="remainder-msg" class="warning-msg hidden">
+      ⚠️ يوجد باقي <span id="remainder-amount">0</span> ليرة. لا توجد فئة 5 ليرة أو أقل. يمكنك دفع هذا المبلغ باستخدام الفئات القديمة المتوفرة
+    </div>
+  </section>
+
+  <!-- EXTERNAL RATES -->
+  <section class="exchange-rate-section">
+    <button id="show-rates-btn" class="btn-primary">
+      <span class="btn-text">عرض سعر العملات من موقع الليرة اليوم</span>
+      <span class="btn-icon">📈</span>
+    </button>
+    
+    <div id="rates-container" class="rates-container hidden">
+      <div class="rates-header">
+        <span class="source-label">المصدر: الليرة اليوم</span>
+        <button id="close-rates-btn" class="btn-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="iframe-wrapper">
+        <iframe 
+          id="rates-iframe"
+          loading="lazy" 
+          referrerpolicy="no-referrer"
+          title="سعر الدولار اليوم"
+        ></iframe>
+      </div>
+      <p class="disclaimer">البيانات من موقع خارجي وقد لا تعمل بدون إنترنت</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="main-footer">
+  <p class="footer-disclaimer">هذا الموقع غير حكومي أو رسمي</p>
+  <button id="open-about-btn" class="footer-link">عن المطور والموقع</button>
+  <p class="footer-version" style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.5rem;">© جميع حقوق الطبع والنشر محفوظة لموقع "سهولة" – فريق حسن الهلال.  
+لا يُسمح بإعادة النشر أو الاستخدام دون إذن مسبق.</p>
+</footer>
+
+<!-- About Modal -->
+<div id="about-modal" class="modal-overlay hidden">
+  <div class="modal-content">
+    <button id="close-modal-btn" class="close-modal-btn">✕</button>
+    
+<h3>عن موقعنا</h3>
+
+<p class="modal-desc">
+تطبيق <strong>"سهولة"</strong> هو حاسبة وتحويل عملة سورية ذكية،  
+تطبيق متكامل مصمم خصيصًا لتسهيل التعاملات المالية اليومية للمواطن السوري.
+</p>
+
+<p class="modal-desc"><strong>المميزات الرئيسية:</strong></p>
+
+<ul class="modal-desc">
+  <li>محول العملات الذكي: تحويل فوري بين الليرة السورية والعملات الأجنبية.</li>
+  <li>حذف الأصفار التلقائي: تحويل المبالغ الكبيرة إلى صيغ مبسطة وسهلة القراءة.</li>
+  <li>تقسيم المبالغ الذكي: اقتراح أفضل مجموعة من الفئات النقدية لأي مبلغ.</li>
+  <li>متابعة الأسعار: تحديث يومي لأسعار الصرف مع رسوم بيانية توضيحية.</li>
+  <li>واجهة عربية سلسة: تصميم مريح للعين وسهل الاستخدام على جميع الأجهزة.</li>
+</ul>
+
+    <p class="modal-alert">⚠️ تطبيق تعليمي غير رسمي - أداة افتراضية لحساب العملات بغرض التعلم والممارسة فقط</p>
+
+    <div class="developer-section">
+      <p class="dev-label">هندسة وتصميم</p>
+      <h4 class="dev-name">حسن الهلال</h4>
+      
+      <div class="social-links">
+        <a href="https://t.me/ssuxs/" target="_blank" rel="noopener" class="social-btn linkedin">
+          Telegram
+        </a>
+        <a href="https://www.facebook.com/hasan.al.hilal.669677/" target="_blank" rel="noopener" class="social-btn facebook">
+          Facebook
+        </a>
+      </div>
+    </div>
+    
+    <div class="tech-stack" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+      <p style="font-size: 0.8rem; color: var(--text-gray); text-align: center;">
+        ⚡ Powred By :HTML ,JAVASCRIPT, CSS, JSON 
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Notification Container -->
+<div id="notification-container"></div>
+
+<script src="app.js"></script>
+<script>
+  // Enhanced loading experience
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loadingScreen = document.getElementById('app-loading');
+      loadingScreen.classList.add('hidden');
+      setTimeout(() => {
+        loadingScreen.remove();
+        
+        // Show welcome notification
+        setTimeout(() => {
+          const notification = document.createElement('div');
+          notification.className = 'notification show';
+          notification.innerHTML = `
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.2rem;">👋</span>
+              <span>مرحباً! يمكنك تعديل سعر الصرف يدوياً حسب السوق.</span>
+            </div>
+          `;
+          notification.style.cssText = `
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-white);
+            border-left: 4px solid #059669;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            max-width: 300px;
+            z-index: 1000;
+            animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          `;
+          
+          document.body.appendChild(notification);
+          
+          setTimeout(() => {
+            notification.style.animation = 'slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            setTimeout(() => notification.remove(), 300);
+          }, 3000);
+        }, 500);
+      }, 300);
+    }, 800);
+  });
+
+  // Service Worker Registration
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js");
+    });
+  }
+</script>
+
+<style>
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideOutRight {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+  
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .btn-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .btn-primary:hover .btn-icon {
+    transform: scale(1.2);
+  }
+</style>
+
+</body>
+</html>
